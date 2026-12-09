@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>
+        {% block title %}
+        MOMC | School Management System
+        {% endblock %}
+    </title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="topbar">
+
+        <div class="nav-container">
+
+            <a class="brand" href="{% if user.is_authenticated %}{% url 'dashboard' %}{% else %}{% url 'login' %}{% endif %}">
+                <span class="brand-icon">M</span>
+                <span>
+                    MOMC
+                    <small>School Management System</small>
+                </span>
+            </a>
+
+            {% if user.is_authenticated %}
+
+            <nav class="main-nav">
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'students:list' %}">
+                    Students
+                </a>
+
+                <a href="{% url 'teachers:list' %}">
+                    Teachers
+                </a>
+
+                <form class="logout-form"
+                      method="post"
+                      action="{% url 'logout' %}">
+                    {% csrf_token %}
+
+                    <button class="nav-button" type="submit">
+                        Log Out
+                    </button>
+                </form>
+
+            </nav>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Django Messages -->
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- Page Content -->
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>
+            &copy; 2026 MOMC School Management System.
+        </p>
+
+        <small>
+            Powered by Django and PostgreSQL
+        </small>
+
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>
