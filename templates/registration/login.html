@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Login | School Management System{% endblock %}
+{% block content %}
+<section class="login-wrap">
+  <div class="login-card">
+    <div class="login-icon">SMS</div>
+    <h1>Welcome Back</h1>
+    <p class="muted">Sign in to manage student and teacher records.</p>
+    {% if form.errors %}<div class="message error">Username or password is incorrect. Please try again.</div>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <label for="id_username">Username</label>
+      <input class="form-control" type="text" name="username" id="id_username" autofocus required>
+      <label for="id_password">Password</label>
+      <input class="form-control" type="password" name="password" id="id_password" required>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn primary full" type="submit">Log in</button>
+    </form>
+  </div>
+</section>
+{% endblock %}
